@@ -1,8 +1,8 @@
 import sqlite3
 from pathlib import Path
-from keyword_search import build_index, search
-from semantic_search import search_semantic, load_or_build_embeddings, build_faiss_index
-from documents import load_documents, media_query, genre_query, tags_query
+from aniscope.retrieval.keyword_search import build_index, search
+from aniscope.retrieval.semantic_search import search_semantic, load_or_build_embeddings, build_faiss_index
+from aniscope.retrieval.documents import load_documents, media_query, genre_query, tags_query
 from sentence_transformers import SentenceTransformer
 import pandas as pd
 

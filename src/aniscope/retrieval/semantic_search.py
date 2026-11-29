@@ -1,7 +1,7 @@
 from pathlib import Path
 import sqlite3
 from sentence_transformers import SentenceTransformer
-from documents import load_documents, db_path, media_query, genre_query, tags_query
+from aniscope.retrieval.documents import load_documents, db_path, media_query, genre_query, tags_query
 import numpy as np
 import json
 import faiss

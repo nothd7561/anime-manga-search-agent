@@ -1,6 +1,6 @@
 import sqlite3
 from pathlib import Path
-from transform import transform_all
+from aniscope.ingest.transform import transform_all
 
 file_dir = Path(__file__).resolve().parents[3]
 sql_path = Path(__file__).parent / 'schema.sql'
