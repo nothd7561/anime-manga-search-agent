@@ -1,0 +1,228 @@
+query,id,title,relevant,labeled_by,confidence
+Hunter x Hunter,182516,Hunter-neun Joyonghi Salgo Sipda,0,claude,high
+Hunter x Hunter,35113,Witch Hunter,0,claude,high
+Hunter x Hunter,103186,Hisoka no Kako,1,claude,high
+Hunter x Hunter,30792,City Hunter,0,claude,high
+Hunter x Hunter,153825,"Destiny Unchain Online: Kyuuketsuki Shoujo to Natte, Yagate ""Aka no Maou"" to Yobareru You ni Narimashita",0,claude,high
+Hunter x Hunter,140466,Ppopgiro Ganghaejin SSS-Geup Hunter,0,claude,high
+Hunter x Hunter,152654,Hoegwihan Cheonjae Hunter-ui Seulgiroun Cheongsosaenghwal,0,claude,high
+Hunter x Hunter,136,HUNTER×HUNTER,1,claude,high
+Hunter x Hunter,196282,Monster-wa Healing-haneun S-geup Hunter,0,claude,high
+Hunter x Hunter,11061,HUNTER×HUNTER (2011),1,claude,high
+Hunter x Hunter,13271,HUNTER×HUNTER: Phantom Rouge,1,claude,high
+Hunter x Hunter,120235,3cm Hunter,0,claude,high
+Hunter x Hunter,75996,HUNTER×HUNTER: Kurapika Tsuioku-hen,1,claude,high
+Hunter x Hunter,19951,HUNTER×HUNTER: THE LAST MISSION,1,claude,high
+Hunter x Hunter,177058,Hunter Academy-ui Choegangtusin,0,claude,high
+Fullmetal Alchemist,9135,Hagane no Renkinjutsushi: Milos no Seinaru Hoshi,1,claude,high
+Fullmetal Alchemist,2251,Baccano!,0,claude,high
+Fullmetal Alchemist,30025,Hagane no Renkinjutsushi,1,claude,high
+Fullmetal Alchemist,188800,Hoegwihan Cheonjae Player-ui Sinhwageup Mugichangjo,0,claude,high
+Fullmetal Alchemist,430,Hagane no Renkinjutsushi: Shamballa wo Yuku Mono,1,claude,high
+Fullmetal Alchemist,85747,Winter Woods,0,claude,high
+Fullmetal Alchemist,119690,Izure Saikyou no Renkinjutsushi?,0,claude,high
+Fullmetal Alchemist,168187,"Ore Igai Dare mo Saishu Dekinai Sozai nano ni ""Sozai Saishuritsu ga Hikui"" to Pawahara Suru Osananajimi Renkinjutsushi to Zetsuen Shita Senzoku Madoushi, Henkyou no Machi de Slow Life wo Okuritai.",0,claude,high
+Fullmetal Alchemist,20853,Aldnoah.Zero Part 2,0,claude,high
+Fullmetal Alchemist,109978,Shiryou Jutsushi no Otetsudai,0,claude,high
+Fullmetal Alchemist,138139,"Ansatsu Skill de Isekai Saikyou: Renkinjutsu to Ansatsujutsu wo Kiwameta Ore wa, Sekai wo Kage kara Shihai suru",0,claude,high
+Fullmetal Alchemist,177506,Izure Saikyou no Renkinjutsushi?,0,claude,high
+Fullmetal Alchemist,101131,Toshokan no Daimajutsushi,0,claude,medium
+Fullmetal Alchemist,73,Full Metal Panic! The Second Raid,0,claude,high
+Fullmetal Alchemist,121,Hagane no Renkinjutsushi,1,claude,high
+Fullmetal Alchemist,5114,Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST,1,claude,high
+a girl who disguises herself as a boy,101291,Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai,0,claude,high
+a girl who disguises herself as a boy,86845,Sekirara ni Kiss,0,claude,medium
+a girl who disguises herself as a boy,108330,Shishunki-chan no Shitsukekata,0,claude,high
+a girl who disguises herself as a boy,46688,Ibitsu,0,claude,high
+a girl who disguises herself as a boy,65719,Hibi Chouchou,0,claude,high
+a girl who disguises herself as a boy,99461,Real no Heroine wa Irimasen!,0,claude,medium
+a girl who disguises herself as a boy,138648,Mishiranu Joshikousei ni Kankinsareta Mangaka no Hanashi,0,claude,high
+a girl who disguises herself as a boy,178005,Tamon-kun Ima Docchi!?,0,claude,high
+a girl who disguises herself as a boy,184632,Eiyuu to Majo no Tensei Love Kome,0,claude,high
+a girl who disguises herself as a boy,86703,Oh! Juyesuyeo,0,claude,high
+a girl who disguises herself as a boy,118509,Parasol Doumei,0,claude,high
+a girl who disguises herself as a boy,113428,Bishounen Tanteidan,0,claude,medium
+a girl who disguises herself as a boy,21290,Netoge no Yome wa Onnanoko ja Nai to Omotta?,0,claude,medium
+a girl who disguises herself as a boy,101922,Kimetsu no Yaiba,0,claude,high
+a girl who disguises herself as a boy,99145,Hanikamu Honey,0,claude,high
+a girl who disguises herself as a boy,95719,Mushihime,0,claude,high
+a girl who disguises herself as a boy,59699,Another,0,claude,high
+a girl who disguises herself as a boy,101755,"Oogami-san, Dadamore desu.",0,claude,high
+a girl who disguises herself as a boy,18139,Tonari no Seki-kun,0,claude,high
+a girl who disguises herself as a boy,177134,Level Up-agi Sileun Cheonmanim,0,claude,high
+a girl who disguises herself as a boy,98446,Kimi wa Kawaii Onnanoko,0,claude,high
+a girl who disguises herself as a boy,103995,Yeosingangnim,0,claude,high
+players trapped inside a deadly video game,151970,Shangri-La Frontier,0,claude,high
+players trapped inside a deadly video game,85598,Jinrou Game,0,claude,medium
+players trapped inside a deadly video game,154213,Nae Haenguneun Mallebida,1,claude,medium
+players trapped inside a deadly video game,35293,Doubt,0,claude,medium
+players trapped inside a deadly video game,50593,BTOOOM!,0,claude,medium
+players trapped inside a deadly video game,86820,Signal 100,0,claude,high
+players trapped inside a deadly video game,78881,Darwin's Game,0,claude,medium
+players trapped inside a deadly video game,151121,Knight Under Heart,1,claude,high
+players trapped inside a deadly video game,102926,Naka no Hito Genome [Jikkyouchuu],0,claude,medium
+players trapped inside a deadly video game,186699,Saejang Bakkui Peuresepe,1,claude,low
+players trapped inside a deadly video game,11757,Sword Art Online,1,claude,high
+players trapped inside a deadly video game,143690,AMONG US,0,claude,high
+players trapped inside a deadly video game,142074,Otomege Sekai wa Mob ni Kibishii Sekai desu,0,claude,medium
+players trapped inside a deadly video game,102547,Ore no Genjitsu wa Renai Game?? Ka to Omottara Inochigake no Game datta,1,claude,medium
+players trapped inside a deadly video game,53718,Sword Art Online: Aincrad,1,claude,high
+players trapped inside a deadly video game,119883,Bangtalchul,0,claude,high
+players trapped inside a deadly video game,73921,Sword Art Online: Progressive,1,claude,high
+players trapped inside a deadly video game,140999,Sword Art Online: Progressive - Kuraki Yuuyami no Scherzo,1,claude,high
+wholesome romance between coworkers,103907,Tama no Gohoubi,0,claude,high
+wholesome romance between coworkers,122161,Meotjin Sinsegye,0,claude,high
+wholesome romance between coworkers,105862,Love or Hate,0,claude,high
+wholesome romance between coworkers,119397,Kijima-san to Yamada-san,1,claude,high
+wholesome romance between coworkers,87154,Urisaineuneun,0,claude,high
+wholesome romance between coworkers,109275,"Ashita, Watashi wa Dareka no Kanojo",0,claude,high
+wholesome romance between coworkers,194884,Kaguya-sama wa Kokurasetai: Otona e no Kaidan,0,claude,high
+wholesome romance between coworkers,215080,Teto X Egen,1,claude,medium
+wholesome romance between coworkers,116401,"Kekkon Suru tte, Hontou desu ka: 365 Days To The Wedding",1,claude,high
+wholesome romance between coworkers,102903,Hitman,0,claude,medium
+wholesome romance between coworkers,116333,Kono Kaisha ni Suki na Hito ga Imasu,1,claude,high
+wholesome romance between coworkers,120649,Ayaka-chan wa Hiroko Senpai ni Koishiteru,1,claude,high
+wholesome romance between coworkers,134322,Algoitjiman,0,claude,high
+wholesome romance between coworkers,187624,Boyish Kanojo ga Kawai-sugiru,0,claude,high
+wholesome romance between coworkers,104778,Jijou wo Shiranai Tenkousei ga Guigui Kuru.,0,claude,high
+wholesome romance between coworkers,165790,"Kekkon Suru tte, Hontou desu ka",1,claude,high
+wholesome romance between coworkers,129791,Sse Sse Sse,0,claude,high
+wholesome romance between coworkers,117785,"Ganbare, Douki-chan",1,claude,low
+wholesome romance between coworkers,156303,Telework Yotabanashi,0,claude,high
+wholesome romance between coworkers,101176,Ojisama to Neko,0,claude,high
+sports underdog team,16894,Kuroko no Basket 2nd SEASON,1,claude,medium
+sports underdog team,41327,One Outs,0,claude,medium
+sports underdog team,30915,Rookies,1,claude,high
+sports underdog team,170942,Ao no Hako,0,claude,medium
+sports underdog team,122342,Ao no Hako,0,claude,high
+sports underdog team,106130,Blue Lock,0,claude,medium
+sports underdog team,143370,Double Click,0,claude,low
+sports underdog team,176964,Chukgujaeneung Da Naekkeo,0,claude,high
+sports underdog team,20725,Kuroko no Basket 3rd SEASON,1,claude,medium
+sports underdog team,21377,Kuroko no Basket: Last Game,1,claude,high
+sports underdog team,85590,Henshin Ganbou!,0,claude,high
+sports underdog team,31014,H2,0,claude,high
+sports underdog team,180985,Set Up,1,claude,low
+sports underdog team,21698,Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou,1,claude,high
+sports underdog team,85604,Kuroko no Basket: Extra Game,1,claude,low
+sports underdog team,153658,Haikyuu!!: Gomi Suteba no Kessen,1,claude,high
+sports underdog team,35744,Ping Pong,0,claude,medium
+sports underdog team,60987,Haikyuu!!,1,claude,medium
+sports underdog team,162650,Hard Carry Supporter,0,claude,high
+sports underdog team,160465,Kanojo no Sore ni Yarareteru,0,claude,high
+heartbreaking tearjerker,2129,true tears,1,claude,low
+heartbreaking tearjerker,121,Hagane no Renkinjutsushi,0,claude,high
+heartbreaking tearjerker,187461,Merry Psycho,0,claude,high
+heartbreaking tearjerker,86136,Happiness,0,claude,high
+heartbreaking tearjerker,216933,Academy-ui Mugibokjeja,0,claude,high
+heartbreaking tearjerker,124272,Myeongnang Jamae Baekseo,0,claude,medium
+heartbreaking tearjerker,87350,"Ohayou, Ibarahime",0,claude,high
+heartbreaking tearjerker,204589,Ije Ureodo Doelkkayo?,0,claude,medium
+heartbreaking tearjerker,216732,Kkul Ppalgo Sipeun Cheonjae Gyosunim,0,claude,high
+heartbreaking tearjerker,44,Rurouni Kenshin: Meiji Kenkaku Romantan - Tsuioku-hen,1,claude,medium
+heartbreaking tearjerker,31449,Crying Freeman,0,claude,high
+heartbreaking tearjerker,53419,Byousoku 5 Centimeter,1,claude,medium
+heartbreaking tearjerker,102738,Jasal Sonyeon,0,claude,medium
+heartbreaking tearjerker,99429,Koi ni mo Naranai.,0,claude,high
+heartbreaking tearjerker,6351,"CLANNAD: After Story - Mou Hitotsu no Sekai, Kyou-hen",0,claude,medium
+heartbreaking tearjerker,112579,My Broken Mariko,1,claude,medium
+heartbreaking tearjerker,213702,Tongari Boushi no Atelier 2nd Season,0,claude,high
+heartbreaking tearjerker,212790,Hwangjewa Bimil Yeonae Junginde Naneun Geugeol Molla,0,claude,high
+heartbreaking tearjerker,169074,Aeyok,0,claude,high
+heartbreaking tearjerker,127421,Dwikkeutjangnyeol,0,claude,low
+school mystery with supernatural elements,86703,Oh! Juyesuyeo,0,claude,medium
+school mystery with supernatural elements,21306,Musaigen no Phantom World,0,claude,medium
+school mystery with supernatural elements,30618,Vampire Knight,1,claude,medium
+school mystery with supernatural elements,9513,Beelzebub,0,claude,high
+school mystery with supernatural elements,20754,Gakkou Gurashi!,1,claude,high
+school mystery with supernatural elements,105941,Charlotte,1,claude,medium
+school mystery with supernatural elements,30158,Ghost Hunt,1,claude,high
+school mystery with supernatural elements,21382,Rewrite,0,claude,low
+school mystery with supernatural elements,11111,Another,1,claude,high
+school mystery with supernatural elements,121951,Mr. Mallow Blue,0,claude,high
+school mystery with supernatural elements,31504,GOGO Monster,1,claude,medium
+school mystery with supernatural elements,10490,BLOOD-C,1,claude,medium
+school mystery with supernatural elements,139093,Shadows House 2nd Season,0,claude,medium
+school mystery with supernatural elements,21708,Occultic;Nine,1,claude,low
+school mystery with supernatural elements,103046,"Buta Koushaku ni Tensei shita kara, Kondo wa Kimi ni Suki to Iitai",0,claude,high
+school mystery with supernatural elements,116242,100-man no Inochi no Ue ni Ore wa Tatteiru,0,claude,high
+school mystery with supernatural elements,197889,Classmate,1,claude,high
+school mystery with supernatural elements,54836,Ousama Game,1,claude,high
+school mystery with supernatural elements,107980,"Chichi wa Eiyuu, Haha wa Seirei, Musume no Watashi wa Tenseisha.",0,claude,high
+school mystery with supernatural elements,356,Fate/stay night,0,claude,high
+space opera with political intrigue,30366,Hoshi no Koe,0,claude,high
+space opera with political intrigue,31648,Tengen Toppa Gurren Lagann,0,claude,high
+space opera with political intrigue,153406,Kami no Tou: Tower of God 2nd Season,0,claude,high
+space opera with political intrigue,162799,COSMOS,0,claude,high
+space opera with political intrigue,20666,Space☆Dandy 2,0,claude,high
+space opera with political intrigue,80,Kidou Senshi Gundam,0,claude,low
+space opera with political intrigue,43723,Sidonia no Kishi,0,claude,medium
+space opera with political intrigue,30081,ARIA,0,claude,high
+space opera with political intrigue,30481,Planetes,0,claude,high
+space opera with political intrigue,820,Ginga Eiyuu Densetsu,1,claude,high
+space opera with political intrigue,239,Gankutsuou,1,claude,medium
+space opera with political intrigue,116551,"Mezametara Saikyou Soubi to Uchuusen-mochi datta node, Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai",0,claude,high
+space opera with political intrigue,85143,Sinui Tap,0,claude,high
+space opera with political intrigue,30214,Kidou Senshi Gundam: The Origin,0,claude,low
+space opera with political intrigue,20853,Aldnoah.Zero Part 2,0,claude,low
+magic academy with a cheat protagonist,14513,Magi: The labyrinth of magic,0,claude,high
+magic academy with a cheat protagonist,98982,Murabito desu ga Nani ka?,0,claude,high
+magic academy with a cheat protagonist,99544,Tensei Kyuuketsuki-san wa Ohirune ga Shitai,0,claude,high
+magic academy with a cheat protagonist,189360,Academy Manghaetda,0,claude,high
+magic academy with a cheat protagonist,129506,"Ouritsu Mahou Gakuen no Saikasei: Hikongai Agari no Saikyou Mahoushi, Kizoku Darake no Gakuen de Musou Suru",1,claude,high
+magic academy with a cheat protagonist,119518,Doukutsuou kara Hajimeru Rakuen Life: Bannou no Saikutsu Skill de Saikyou ni!?,0,claude,high
+magic academy with a cheat protagonist,99482,"Tensei Shichatta yo (Iya, Gomen)",0,claude,medium
+magic academy with a cheat protagonist,119751,Soubi Seisaku Kei Cheat de Isekai wo Jiyuu ni Ikite Ikimasu,0,claude,high
+magic academy with a cheat protagonist,99200,Quanzhi Fashi,1,claude,low
+magic academy with a cheat protagonist,126148,Isekai Tenishita node Cheat wo Ikashite Mahou Kenshi Yaru Koto ni Suru,0,claude,high
+magic academy with a cheat protagonist,170130,Lv2 Kara Cheat datta Moto Yuusha Kouho no Mattari Isekai Life,0,claude,high
+magic academy with a cheat protagonist,153845,"Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta",0,claude,high
+magic academy with a cheat protagonist,101547,Isekai Cheat Magician,0,claude,high
+magic academy with a cheat protagonist,165254,BUCCHIGIRI?!,0,claude,high
+magic academy with a cheat protagonist,101679,Sozai Saishuka no Isekai Ryokouki,0,claude,high
+magic academy with a cheat protagonist,99763,Isekai Cheat Magician,0,claude,high
+magic academy with a cheat protagonist,208044,"Rakudai Kenja no Gakuin Musou: Nidome no Tensei, S-Rank Cheat Majutsushi Bouken-roku",1,claude,high
+magic academy with a cheat protagonist,130590,"Maou Gakuin no Futekigousha: Shijou Saikyou no Maou no Shiso, Tensei shite Shison-tachi no Gakkou e Kayou II Part 2",1,claude,high
+magic academy with a cheat protagonist,167649,Academy Cheonjaekaljabi,0,claude,low
+magic academy with a cheat protagonist,141343,Bannou “Murazukuri” Cheat de Otegaru Slow Life: Mura desu ga Nani ka?,0,claude,high
+psychological horror,177689,Hikaru ga Shinda Natsu,1,claude,high
+psychological horror,20605,Tokyo Ghoul,1,claude,high
+psychological horror,99940,Itou Junji: Collection,1,claude,high
+psychological horror,104243,Satsuriku no Tenshi (ONA),1,claude,medium
+psychological horror,111314,Uzumaki,1,claude,high
+psychological horror,11111,Another,1,claude,high
+psychological horror,19,MONSTER,1,claude,medium
+psychological horror,101283,Boogiepop wa Warawanai,1,claude,high
+psychological horror,20850,Tokyo Ghoul √A,1,claude,high
+psychological horror,1943,Paprika,0,claude,medium
+psychological horror,21507,Mob Psycho 100,0,claude,high
+psychological horror,369,Boogiepop wa Warawanai: Boogiepop Phantom,1,claude,high
+psychological horror,152802,Dark Gathering,0,claude,medium
+psychological horror,47,AKIRA,1,claude,low
+psychological horror,885,Tenshi no Tamago,0,claude,medium
+psychological horror,2246,Mononoke,1,claude,high
+psychological horror,10620,Mirai Nikki,1,claude,high
+psychological horror,98460,DEVILMAN crybaby,1,claude,high
+psychological horror,20754,Gakkou Gurashi!,1,claude,high
+psychological horror,21708,Occultic;Nine,0,claude,high
+psychological horror,19315,Pupa,1,claude,high
+time travel,30724,Sand Land,0,claude,high
+time travel,105913,Majo no Tabitabi,0,claude,high
+time travel,100052,Kimi wa Natsu no Naka,0,claude,high
+time travel,117802,ONE PIECE episode A,0,claude,high
+time travel,117853,"Natsu e no Tunnel, Sayonara no Deguchi",0,claude,medium
+time travel,33258,Haruka na Machi e,1,claude,high
+time travel,36408,BERSERK THE PROTOTYPE,0,claude,high
+time travel,174176,Otona ni Narenai Bokura wa,1,claude,medium
+time travel,47465,Omoide Emanon,0,claude,medium
+time travel,85736,Re:Zero kara Hajimeru Isekai Seikatsu: Dai-1 Shou - Outo no Ichinichi-hen,1,claude,low
+time travel,53419,Byousoku 5 Centimeter,0,claude,high
+time travel,111601,Hatsukoi Losstime,0,claude,medium
+time travel,118644,Time Paradox Ghostwriter,1,claude,high
+time travel,84627,Ginga Patrol Jaco,1,claude,medium
+time travel,31471,Aruku Hito,0,claude,high
+time travel,102243,"Nidome no Natsu, Nidoto Aenai Kimi",1,claude,high
+time travel,128150,Kataude no Amy,0,claude,high
+time travel,121971,Crazy Food Truck,0,claude,high
+time travel,47517,Steins;Gate,1,claude,high
+time travel,86833,Yagiza no Yuujin,0,claude,high
