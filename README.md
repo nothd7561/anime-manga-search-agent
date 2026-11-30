@@ -1,8 +1,8 @@
 # AniScope
 
-AniScope is a search system for anime, Japanese manga and Korean manhwa. It answers natural-language requests such as "an overpowered main character who hides his strength". It works over about 7,000 titles pulled from the [AniList GraphQL API](https://docs.anilist.co/): 2,000 anime, 3,000 Japanese manga and 2,000 Korean manhwa. The titles are stored in a SQLite database. AniScope searches them three ways: BM25 keyword search, semantic search with sentence embeddings, and a hybrid of the two that combines their rankings. A small set of judged queries measures how well each method performs. The plan is to add a Claude-based agent on top of this search.
+AniScope is a search system for anime, Japanese manga and Korean manhwa. It answers natural-language requests such as "an overpowered main character who hides his strength". It works over about 7,000 titles pulled from the [AniList GraphQL API](https://docs.anilist.co/): 2,000 anime, 3,000 Japanese manga and 2,000 Korean manhwa. The titles are stored in a SQLite database. AniScope searches them three ways: BM25 keyword search, semantic search with sentence embeddings, and a hybrid of the two that combines their rankings. Judged dev and held-out query sets measure how well each method performs. A Claude-based agent uses the hybrid search as a tool to answer recommendation requests, and is instructed to recommend only titles the search returned.
 
-**Status:** the data pipeline, retrieval and evaluation are done. The Claude-based agent (`src/aniscope/agent/`) and the Streamlit app (`src/aniscope/app/`) are in progress and not yet implemented.
+**Status:** the data pipeline, retrieval, evaluation (dev and held-out) and the Claude-based agent (`src/aniscope/agent/`) are done; the agent's prompt and tools are frozen. The Streamlit app (`src/aniscope/app/`) is not yet implemented.
 
 ## Pipeline
 
@@ -31,9 +31,12 @@ Each title is represented as one text document. `src/aniscope/retrieval/document
 
 ## Evaluation
 
-The evaluation uses **13 queries**, defined in `src/aniscope/evaluation/build_pool.py`. Two are title lookups, nine are descriptive requests, and two use filters (Korean manga only; one also has a chapter limit).
+There are two query sets:
 
-Relevance labels come from pooled judging. For each query, the top 10 results from BM25, semantic and hybrid search are merged with duplicates removed, which gives **280 query–title rows** to judge. The labels are in `src/aniscope/evaluation/eval_labels_full.csv` (132 relevant, 148 not relevant). The `labeled_by` column records who made each label:
+- **Dev set: 13 queries,** defined in `src/aniscope/evaluation/build_pool.py`. Two are title lookups, nine are descriptive requests, and two use filters (Korean manga only; one also has a chapter limit). These were used to choose `RRF_K`.
+- **Held-out set: 12 queries,** defined in `src/aniscope/evaluation/build_pool_heldout.py`. They were cut from the original list of 25 before any tuning, and were not pooled, labeled or used to choose `RRF_K` until the final evaluation. Ten have no filters; two use filters (finished anime; Japanese manga under 30 chapters).
+
+Relevance labels come from pooled judging. The dev set is described here; the held-out set is described below. For each query, the top 10 results from BM25, semantic and hybrid search are merged with duplicates removed, which gives **280 query–title rows** to judge. The labels are in `src/aniscope/evaluation/eval_labels_full.csv` (132 relevant, 148 not relevant). The `labeled_by` column records who made each label:
 
 - **128 labels were made by hand** (`labeled_by = lucas`).
 - **152 labels were made by Claude** (`labeled_by = claude`), using title descriptions taken from the database (`take_desc.py` exports up to 400 characters of each description). Which Claude model was used: TODO: verify.
@@ -44,11 +47,15 @@ Relevance labels come from pooled judging. For each query, the top 10 results fr
 - **Precision@5:** relevant titles in the top 5, divided by 5.
 - **NDCG@5:** like precision, but a hit counts more the higher it is ranked; with yes/no labels, the score is divided by the best possible ordering.
 
-Queries with no relevant labels are skipped.
+A query with no relevant labels can't be scored, because recall and NDCG divide by the number of relevant titles. Such a query is reported as "0 relevant, all methods scored 0 by default" and left out of the averages; it is not dropped silently.
+
+The held-out pool is built by the same code (`build_pool_heldout.py`, top 10 per method, same filters and duplicate merging) and has **227 query–title rows**, in `src/aniscope/evaluation/eval_labels_heldout.csv` (78 relevant, 149 not relevant). Rows were shuffled within each query and the sheet does not say which method found each title, so labeling was blind to method. **All 227 held-out labels were made by Claude** (`labeled_by = claude`), each with a `confidence` of high, medium or low.
 
 ## Results
 
-These are the averages over the 13 queries, from `src/aniscope/evaluation/results_k5.csv` (`RRF_K = 20`, k = 5):
+### Dev set
+
+These are the averages over the 13 dev queries, from `src/aniscope/evaluation/results_k5.csv` (`RRF_K = 20`, k = 5):
 
 | Method | Recall@5 | Precision@5 | NDCG@5 |
 |---|---|---|---|
@@ -72,14 +79,42 @@ On the other 6 queries, it scores below the best single method. The largest gap 
 
 `src/aniscope/evaluation/check_ranks.py` prints these ranks.
 
+### Held-out set
+
+These are the averages over the held-out queries, from `src/aniscope/evaluation/results_heldout_k5.csv` (`RRF_K = 20`, unchanged; k = 5). The set was scored once, and nothing was changed after the results were seen.
+
+| Method | Recall@5 | Precision@5 | NDCG@5 |
+|---|---|---|---|
+| BM25 | 0.341 | 0.436 | 0.498 |
+| Semantic | 0.461 | 0.545 | 0.641 |
+| Hybrid | **0.483** | **0.600** | **0.669** |
+
+On 11 held-out queries (labeled by an LLM), hybrid retrieval scored NDCG@5 0.669, versus 0.641 for semantic and 0.498 for BM25. The lead over BM25 held on both dev and held-out sets. Hybrid also led semantic on both sets, but on held-out the lead is small (+0.028) and cannot be distinguished from zero with 11 queries. The ranking of BM25 and semantic reversed between sets, which is the case for fusing them.
+
+- **Excluded query:** "a girl who disguises herself as a boy" had 0 relevant titles in its pool, so all methods scored 0 by default and it is left out of the averages. This means no method retrieved a relevant title, not that none exists in the database.
+- **Per query:** hybrid beats BM25 on NDCG@5 for 7 of the 11 queries, loses on 3 and ties on 1.
+- **Thin query:** "space opera with political intrigue" has only 2 relevant titles. Without it (10 queries), NDCG@5 is 0.486 for BM25, 0.617 for semantic and 0.648 for hybrid. The comparison with dev is in `results_heldout.md`.
+
+Two robustness checks, from `src/aniscope/evaluation/heldout_checks.py` (details in `results_heldout_checks.md`):
+
+- **Paired bootstrap:** the 11 held-out queries were resampled 10,000 times (seed 42) to get a 95% interval for the difference in NDCG@5:
+
+  | Comparison | Observed | 95% interval |
+  |---|---|---|
+  | hybrid − BM25 | +0.171 | [+0.015, +0.336] |
+  | hybrid − semantic | +0.028 | [−0.126, +0.191] |
+
+  The BM25 interval excludes 0, with a lower bound close to it. The semantic interval includes 0. The expected outcome was written down before the bootstrap was run.
+- **Label sensitivity:** with the 16 low-confidence labels set aside (9 of them relevant), NDCG@5 is 0.474 for BM25, 0.583 for semantic and 0.642 for hybrid. All three drop, but their order stays the same. This check was run after the main result was seen, so it is reported next to the main result, not in place of it.
+
 ## Limitations
 
-- 13 queries is a small evaluation set. Hybrid's lead over BM25 is suggestive, not statistically established; no significance test was run.
-- `RRF_K = 20` was chosen by comparing 60, 10 and 20 on the same 13 queries that produce these results, so the hybrid numbers are likely somewhat optimistic.
+- The query sets are small: 13 dev and 11 scored held-out queries. The bootstrap shows the size of the uncertainty, but it can't replace more queries.
+- `RRF_K = 20` was chosen by comparing 60, 10 and 20 on the 13 dev queries, so the dev hybrid numbers are likely optimistic. The held-out set is the unbiased check: hybrid's NDCG@5 there is 0.669, versus 0.751 on dev.
+- All held-out labels and more than half of the dev labels were made by an LLM (Claude), not a person.
 - The judging pool only contains titles that at least one method returned in its top 10. Relevant titles that no method found are never labeled, so recall is measured against the pool, not the full catalog.
 - Two queries have only 1 or 2 relevant titles: "romance fantasy with a villainess" (1) and "a genius student who manipulates others from the shadows" (2). Their scores move in large steps and can swing the averages.
 - Filters are applied to each method's top 200 candidates, not to the whole database. A restrictive filter can leave fewer than k results.
-- More than half of the labels (152 of 280) were made by Claude, not by a person.
 
 ## Setup and usage
 
@@ -100,7 +135,9 @@ Run the pipeline in this order from the repository root:
 python src/aniscope/retrieval/pull_anilist.py   # extract: 140 API requests with a 4-second pause between them
 python src/aniscope/ingest/load.py              # transform + load: rebuilds data/processed/aniscope.db
 python src/aniscope/ingest/validate.py          # 8 checks; exit code 1 if any fail
-python src/aniscope/evaluation/scoring.py       # Recall/Precision/NDCG@5 tables; writes results_k5.csv
+python src/aniscope/evaluation/scoring.py       # dev set: Recall/Precision/NDCG@5 tables; writes results_k5.csv
+python src/aniscope/evaluation/scoring.py --set heldout   # held-out set; writes results_heldout_k5.csv and results_heldout.md
+python src/aniscope/evaluation/heldout_checks.py          # bootstrap + label sensitivity; writes results_heldout_checks.md
 ```
 
 The first run of anything that loads the retrieval resources (such as `scoring.py`) does two one-time things:
@@ -111,11 +148,12 @@ Optional scripts:
 
 - `python src/aniscope/ingest/inspect_raw.py`: data-quality report on the raw JSON.
 - `python src/aniscope/retrieval/hybrid.py`: prints BM25, semantic and hybrid top 5 for a few sample queries.
-- `python src/aniscope/evaluation/build_pool.py`: writes the judging pool to `data/processed/eval_pool.csv`.
+- `python src/aniscope/evaluation/build_pool.py`: writes the dev judging pool to `data/processed/eval_pool.csv`.
+- `python src/aniscope/evaluation/build_pool_heldout.py`: writes the blind held-out labeling sheet to `data/processed/eval_to_label_heldout.csv`. It won't overwrite an existing sheet.
 - `python src/aniscope/evaluation/check_ranks.py`: prints the BM25 and semantic ranks for the failure case above.
 - `pytest tests/test_environment.py -v -s`: environment smoke test (imports, `.env` key present, AniList reachable).
 
-An Anthropic API key is not needed for anything that exists today. `.env.example` (`ANTHROPIC_API_KEY=your_key_here`) is there for the planned agent. Copy it to `.env` and fill in your own key; `.env` is ignored by git.
+The pipeline, retrieval and evaluation scripts don't need an API key. The agent (`src/aniscope/agent/agent.py`) calls the Anthropic API and needs `ANTHROPIC_API_KEY`: copy `.env.example` to `.env` and fill in your own key; `.env` is ignored by git.
 
 ## Project structure
 
@@ -131,7 +169,7 @@ An Anthropic API key is not needed for anything that exists today. `.env.example
 │   ├── ingest/                # transform, load, validate, schema.sql, inspect_raw
 │   ├── retrieval/             # pull_anilist, documents, keyword_search, semantic_search, hybrid
 │   ├── evaluation/            # build_pool, scoring, check_ranks, take_desc, labels and results CSVs
-│   ├── agent/                 # planned (empty)
+│   ├── agent/                 # Claude agent: search tool, agent loop, grounding check, record viewer
 │   └── app/                   # planned (empty)
 ├── notebooks/                 # small exploration scripts
 └── tests/                     # environment smoke test
