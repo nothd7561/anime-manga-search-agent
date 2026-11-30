@@ -34,7 +34,7 @@ def rrf(rankings_bm25: list, rankings_semantic: list, k: int):
     return scores
 
 
-ALLOWED_COLUMNS = {'country', 'type', 'format', 'status'}
+ALLOWED_COLUMNS = {'country', 'type', 'format', 'status', 'is_adult'}
 
 def allowed_ids(db_path, filters):
     #It asks the database a yes/no question, "which titles meet these requirements?", and returns the ids of every title that does

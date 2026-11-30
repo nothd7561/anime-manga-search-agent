@@ -1,0 +1,693 @@
+﻿Q: Recommend a short, finished Korean manhwa about revenge. 
+
+SEARCH INPUT: {'query': 'revenge story', 'country': 'KR', 'max_chapters': 60}
+{
+  "id": 185066,
+  "title": "Bones",
+  "english_title": null,
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 30,
+  "score": 54,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Supernatural"
+  ],
+  "description": "Kang Ji-Hyeong wanted to become a hunter for his mother. However, his bullies put his mother into a vegetative state. He tried to take revenge but was thoroughly crushed and trapped... The boy who lost everything became a beast and began his hunt. (Source: Naver, translated)",
+  "url": "https://anilist.co/manga/185066"
+}
+{
+  "id": 123073,
+  "title": "Pur",
+  "english_title": "Grass",
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 19,
+  "score": 74,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Psychological"
+  ],
+  "description": "Grass is a powerful anti-war graphic novel, offering up firsthand the life story of a Korean girl named Ok-Sun Lee who was forced into sexual slavery for the Japanese Imperial Army during the second World War — a disputed chapter in 20th century Asian history. Notes: Included short story: Ro Salpyeo",
+  "url": "https://anilist.co/manga/123073"
+}
+{
+  "id": 123646,
+  "title": "Insaeng Jonmang",
+  "english_title": "My Life as a Loser",
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 56,
+  "score": 77,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Comedy",
+    "Drama"
+  ],
+  "description": "My life was ruined after you bullied me in high school. So why do you get to be happy and successful? I’ll give you a taste of your own medicine! Now you’ll see what it felt like to be me... And you better be ready to pay the price if you want to return to your own body. (Source: WEBTOON) Note: Incl",
+  "url": "https://anilist.co/manga/123646"
+}
+{
+  "id": 129705,
+  "title": "Chakage Salja Season 1",
+  "english_title": null,
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 51,
+  "score": 69,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Drama",
+    "Supernatural"
+  ],
+  "description": "Age 41, Oh Jung-Seok. A man who did all kinds of misdeeds and put his life on the line for the organisation to gain the highest position. But who knew the end of his life would be so miserable… Jung-Seok’s ‘virtuous living’ project starts now, one by one. (Source: Naver, translated)",
+  "url": "https://anilist.co/manga/129705"
+}
+{
+  "id": 188361,
+  "title": "Moduga Geunyeoreul Saranghae",
+  "english_title": null,
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 55,
+  "score": 76,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Supernatural",
+    "Thriller"
+  ],
+  "description": "Kang Min-A's daily life is completely turned upside down by the sudden acquisition of the ability to . Now, what unfolds before her are irreversible events caused by a single moment of choice. In the midst of anger, confusion, and suppressed sense of justice, Min-A begins a new journey, wondering wh",
+  "url": "https://anilist.co/manga/188361"
+}
+
+ANSWER:
+ I found two finished Korean manhwa under 60 chapters that center on revenge:
+
+1. **Bones** (30 chapters)
+   Kang Ji-Hyeong's bullies left his mother in a vegetative state. After he tries to take revenge and is badly beaten, "the boy who lost everything became a beast and began his hunt." Its genres are Action and Supernatural.
+   https://anilist.co/manga/185066
+
+2. **My Life as a Loser** (*Insaeng Jonmang*, 56 chapters)
+   After being bullied in high school, the narrator swaps lives with the person who ruined them and sets out to "give you a taste of your own medicine." Its genres are Action, Comedy, and Drama.
+   https://anilist.co/manga/123646
+
+Bones is the more direct revenge story of the two, and My Life as a Loser is the longer read.
+
+================================================================================
+
+Q: I loved Death Note. What else is like it? 
+
+SEARCH INPUT: {'query': 'Death Note like psychological thriller cat-and-mouse game between genius and detective'}
+{
+  "id": 99435,
+  "title": "Koroshi Ai",
+  "english_title": "Love of Kill",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 102,
+  "score": 74,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Psychological",
+    "Romance"
+  ],
+  "description": "She’s a professional hitman. And he…is also a professional hitman. And she’s his target. Caught in a deadly game of cat-and-mouse, will she fall first…or will he? (Source: Yen Press) Note: Includes 16 extra chapters.",
+  "url": "https://anilist.co/manga/99435"
+}
+{
+  "id": 30021,
+  "title": "DEATH NOTE",
+  "english_title": "Death Note",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 108,
+  "score": 84,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+  ],
+  "description": "Light Yagami is an ace student with great prospects—and he’s bored out of his mind. But all that changes when he finds the Death Note, a notebook dropped by a rogue Shinigami death god. Any human whose name is written in the notebook dies, and Light has vowed to use the power of the Death Note to ri",
+  "url": "https://anilist.co/manga/30021"
+}
+{
+  "id": 102547,
+  "title": "Ore no Genjitsu wa Renai Game?? Ka to Omottara Inochigake no Game datta",
+  "english_title": "A Dating Sim of Life or Death",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "MANGA",
+  "status": "RELEASING",
+  "episodes": null,
+  "chapters": null,
+  "score": 69,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Ecchi",
+    "Supernatural",
+    "Thriller"
+  ],
+  "description": "\"Conquer\" all the ladies! A sexy and exciting suspense-thriller series! A young man awakes to find that his life has become a video game, and one that he must either win or die. Given the cryptic goal of \"conquering\" all the female targets, and no guidance of how to do so, he'll have to rely on the ",
+  "url": "https://anilist.co/manga/102547"
+}
+{
+  "id": 133795,
+  "title": "Olgami",
+  "english_title": "Trapped",
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 203,
+  "score": 81,
+  "is_adult": false,
+  "genres": [
+    "Fantasy",
+    "Mystery",
+    "Psychological",
+    "Romance"
+  ],
+  "description": "Chae-a Han and Yunsu Park may be perfect angels at church, but Chae-a is really a foul-mouthed ex-convict, and Yunsu is… a vampire? When Yunsu blackmails Chae-a with a murder she didn’t commit, she begins searching for ways to escape the situation until the perfect opportunity presents itself. With ",
+  "url": "https://anilist.co/manga/133795"
+}
+{
+  "id": 2994,
+  "title": "DEATH NOTE Rewrite",
+  "english_title": "Death Note: Relight",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "SPECIAL",
+  "status": "FINISHED",
+  "episodes": 2,
+  "chapters": null,
+  "score": 74,
+  "is_adult": false,
+  "genres": [
+    "Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+  ],
+  "description": "1. Genshisuru Kami (Visions of a God) A two hour episode of Death Note, mainly a compilation of the confrontations between Light and L, re-edited from Ryuk's perspective with new dialogue and soundtrack along with additional animation that could not be included in the original series. An Unnamed Shi",
+  "url": "https://anilist.co/anime/2994"
+}
+SEARCH INPUT: {'query': 'battle of wits between a genius criminal and a brilliant detective, supernatural mystery thriller'}
+{
+  "id": 21665,
+  "title": "B: The Beginning",
+  "english_title": "B: The Beginning",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 12,
+  "chapters": null,
+  "score": 69,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+  ],
+  "description": "In a world powered by advanced technology, crime and action unfold in the archipelagic nation of Cremona. Koku, the protagonist. Keith, the legendary investigator of the royal police force RIS. A mysterious criminal organization. A wide variety of characters race through the fortified city as it is ",
+  "url": "https://anilist.co/anime/21665"
+}
+{
+  "id": 110350,
+  "title": "ID: INVADED",
+  "english_title": "ID: INVADED",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 13,
+  "chapters": null,
+  "score": 77,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "description": "Welcome to Kura, an organization that investigates crime using the Mizuhanome system which senses the drive to kill. Sakaido is a brilliant detective and pilot of the Mizuhanome. To solve a case, he enters the world of the killer's unconscious mind: the id well. In the shadows of brutal and puzzling",
+  "url": "https://anilist.co/anime/110350"
+}
+{
+  "id": 1943,
+  "title": "Paprika",
+  "english_title": "Paprika",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "MOVIE",
+  "status": "FINISHED",
+  "episodes": 1,
+  "chapters": null,
+  "score": 79,
+  "is_adult": false,
+  "genres": [
+    "Fantasy",
+    "Mystery",
+    "Psychological",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "description": "Prepare to enter the realm of fantasy and imagination where reality and dreams collide in a kaleidoscopic mindscape of sheer visual genius. The magical tale centers on a revolutionary machine that allows scientists to enter and record a subject's dream. After being stolen, a fearless detective and b",
+  "url": "https://anilist.co/anime/1943"
+}
+{
+  "id": 2994,
+  "title": "DEATH NOTE Rewrite",
+  "english_title": "Death Note: Relight",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "SPECIAL",
+  "status": "FINISHED",
+  "episodes": 2,
+  "chapters": null,
+  "score": 74,
+  "is_adult": false,
+  "genres": [
+    "Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+  ],
+  "description": "1. Genshisuru Kami (Visions of a God) A two hour episode of Death Note, mainly a compilation of the confrontations between Light and L, re-edited from Ryuk's perspective with new dialogue and soundtrack along with additional animation that could not be included in the original series. An Unnamed Shi",
+  "url": "https://anilist.co/anime/2994"
+}
+{
+  "id": 30001,
+  "title": "MONSTER",
+  "english_title": "Monster",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 162,
+  "score": 90,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Thriller"
+  ],
+  "description": "Everyone faces uncertainty at some point in their lives. Even a brilliant surgeon like Kenzo Tenma is no exception. But there’s no way he could have known that his decision to stop chasing professional success and instead concentrate on his oath to save peoples’ lives would result in the birth of an",
+  "url": "https://anilist.co/manga/30001"
+}
+
+ANSWER:
+ Nothing in the results is a direct match for Death Note, so these are the closest fits. The search also returned Death Note itself, which I've left out since you already know it.
+
+1. **MONSTER** (manga, 162 chapters, finished, score 90)
+   Its description follows a brilliant surgeon, Kenzo Tenma, whose choice to put saving lives first leads to a chain of events that the description only hints at. The genres are Drama, Mystery, Psychological, and Thriller, so it seems to share Death Note's moral weight and psychological tension.
+   https://anilist.co/manga/30001
+
+2. **ID: INVADED** (anime, 13 episodes, finished, score 77)
+   A brilliant detective enters the unconscious mind of a killer to solve cases, which is a psychological take on crime-solving. Its genres include Mystery, Psychological, and Thriller.
+   https://anilist.co/anime/110350
+
+3. **B: The Beginning** (anime, 12 episodes, finished, score 69)
+   A legendary investigator races through a fortified city against a mysterious criminal organization. It is shorter than Death Note, and its genres include Mystery, Psychological, Supernatural, and Thriller.
+   https://anilist.co/anime/21665
+
+================================================================================
+
+Q: Recommend a sports anime about an underdog team. 
+
+SEARCH INPUT: {'query': 'sports anime about an underdog team', 'type': 'ANIME'}
+{
+  "id": 21377,
+  "title": "Kuroko no Basket: Last Game",
+  "english_title": "Kuroko's Basketball: Last Game",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "MOVIE",
+  "status": "FINISHED",
+  "episodes": 1,
+  "chapters": null,
+  "score": 79,
+  "is_adult": false,
+  "genres": [
+    "Comedy",
+    "Sports"
+  ],
+  "description": "An American street basketball team called Jabberwock comes to Japan and plays a friendly match with a Japanese team, but after the Japanese team suffers a crushing defeat, the team members of Jabberwock start mocking Japanese basketball. Their comments enrage Riko's father, and so he gathers a team ",
+  "url": "https://anilist.co/anime/21377"
+}
+{
+  "id": 153658,
+  "title": "Haikyuu!!: Gomi Suteba no Kessen",
+  "english_title": "HAIKYU!! The Dumpster Battle",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "MOVIE",
+  "status": "FINISHED",
+  "episodes": 1,
+  "chapters": null,
+  "score": 86,
+  "is_adult": false,
+  "genres": [
+    "Comedy",
+    "Drama",
+    "Sports"
+  ],
+  "description": "The Spring Nationals tournament continues on, with Karasuno High matched against rivals Nekoma High, the fated battle between cats versus crows, also known as the highly anticipated “Dumpster Battle”. This match is the long awaited ultimate showdown between two opposing underdog teams. (Source: Crun",
+  "url": "https://anilist.co/anime/153658"
+}
+{
+  "id": 170942,
+  "title": "Ao no Hako",
+  "english_title": "Blue Box",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "ONA",
+  "status": "FINISHED",
+  "episodes": 25,
+  "chapters": null,
+  "score": 81,
+  "is_adult": false,
+  "genres": [
+    "Romance",
+    "Slice of Life",
+    "Sports"
+  ],
+  "description": "Do these sports-crossed lovers have a chance? Taiki Inomata loves badminton, but he has a long way to go before he can reach nationals. When Taiki sees upperclassman Chinatsu Kano practicing her heart out on the girls’ basketball team, he falls for her hard. After an unexpected turn of events brings",
+  "url": "https://anilist.co/anime/170942"
+}
+{
+  "id": 1559,
+  "title": "Shijou Saikyou no Deshi Kenichi",
+  "english_title": "Kenichi: The Mightiest Disciple",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 50,
+  "chapters": null,
+  "score": 77,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Comedy"
+  ],
+  "description": "From wimp to warrior. Sort of… Yeah, Kenichi’s a total wimp. He’s always getting picked on and doesn’t have a lot of friends to stick up for him. The guy needs motivation if he hopes to graduate in one piece. Well, Miu’s the perfect motivation. She’s hot, she accepts him, and she just so happens to ",
+  "url": "https://anilist.co/anime/1559"
+}
+{
+  "id": 527,
+  "title": "Pocket Monsters",
+  "english_title": "Pokémon",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 276,
+  "chapters": null,
+  "score": 73,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy"
+  ],
+  "description": "A young boy named Satoshi embarks on a journey to become a \"Pokémon Master\" with his first Pokémon, Pikachu. Joining him on his travels are Takeshi, a girl-obsessed Rock Pokemon Trainer, and Kasumi, a tomboyish Water Pokémon Trainer who may have a crush on him. Satoshi and Co. end up traveling throu",
+  "url": "https://anilist.co/anime/527"
+}
+
+ANSWER:
+ The best fit is **Haikyuu!!: Gomi Suteba no Kessen** (HAIKYU!! The Dumpster Battle). Its description says it's "the long awaited ultimate showdown between two opposing underdog teams," as Karasuno High faces Nekoma High. It's a single movie (1 episode), so it's a short watch, but it works best if you already know the characters. https://anilist.co/anime/153658
+
+A second option is **Kuroko no Basket: Last Game**, also a single movie (1 episode). Its description says a team is gathered after an American street basketball team mocks Japanese basketball, though the description is cut off, so I can't confirm more about the team's story. https://anilist.co/anime/21377
+
+================================================================================
+
+Q: A Japanese manga under 20 chapters that is completed. 
+
+SEARCH INPUT: {'query': 'completed Japanese manga', 'type': 'MANGA', 'country': 'JP', 'max_chapters': 20}
+{
+  "id": 36444,
+  "title": "NARUTO",
+  "english_title": "Naruto Pilot",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "ONE_SHOT",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 1,
+  "score": 60,
+  "is_adult": false,
+  "genres": [
+    "Action"
+  ],
+  "description": "A one-shot manga by Kishimoto that was published in the August 1997 issue of Akamaru Jump which the now famous Naruto manga is based on. Note: Published in Akamaru Jump 1997 SUMMER.",
+  "url": "https://anilist.co/manga/36444"
+}
+{
+  "id": 110450,
+  "title": "ONE PIECE: Roronoa Zoro, Umi ni Chiru",
+  "english_title": "One Piece: Boichi Covers Zolo vs. Mihawk",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "ONE_SHOT",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 1,
+  "score": 76,
+  "is_adult": false,
+  "genres": [
+    "Action"
+  ],
+  "description": "The one-shot celebrates the 22nd anniversary of the One Piece manga and focuses on a fight between Zoro and Mihawk. This chapter is the first in a new project for One Piece titled \"Cover Comic Project.\" Through the project, various manga creators will \"cover\" a chapter of Eiichiro Oda's One Piece ma",
+  "url": "https://anilist.co/manga/110450"
+}
+{
+  "id": 136807,
+  "title": "Look Back",
+  "english_title": "Look Back",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "ONE_SHOT",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 1,
+  "score": 83,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Slice of Life"
+  ],
+  "description": "Fujino is a fourth grader who draws a manga strip for the school newspaper. Her art makes her the star of the class, but one day she's told that Kyomoto, a student who refuses to come to school, would also like to submit a manga for the paper... (Source: MANGA Plus) Note: The one-shot was compiled i",
+  "url": "https://anilist.co/manga/136807"
+}
+{
+  "id": 49423,
+  "title": "Kishibe Rohan Louvre e Iku",
+  "english_title": "Rohan at the Louvre",
+  "type": "MANGA",
+  "country": "JP",
+  "format": "ONE_SHOT",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 1,
+  "score": 76,
+  "is_adult": false,
+  "genres": [
+    "Horror",
+    "Mystery",
+    "Psychological",
+    "Supernatural"
+  ],
+  "description": "As Rohan, a young Japanese manga artist, is drawing, he meets a mysterious, beautiful woman who tells him of a cursed 200-year-old painting. The painting was created using the blackest ink ever known, which came from a 1,000-year-old tree that the painter had cut down without the approval of the Emp",
+  "url": "https://anilist.co/manga/49423"
+}
+{
+  "id": 135129,
+  "title": "Vagabond: Saigo no Manga-ten",
+  "english_title": null,
+  "type": "MANGA",
+  "country": "JP",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 2,
+  "score": 88,
+  "is_adult": false,
+  "genres": [
+    "Action",
+    "Drama",
+    "Psychological"
+  ],
+  "description": "Telling the later life of Vagabond's Musashi Miyamoto, it was depicted through 140 hand-drawn drawings with ink and brush. It was released at the Ueno Royal Museum in Tokyo in May 2008, and since then it has been displayed at three other venues, Kumamoto City Museum, Suntory Museum in Osaka, and Sen",
+  "url": "https://anilist.co/manga/135129"
+}
+
+ANSWER:
+ I found five completed Japanese manga under 20 chapters. Each one is a one-shot or very short, with 1 or 2 chapters. Here are three that fit:
+
+1. **Look Back** (1 chapter): A fourth grader draws a manga strip for the school newspaper, and she becomes the star of her class until a classmate who refuses to come to school also submits a manga.
+   https://anilist.co/manga/136807
+
+2. **Kishibe Rohan Louvre e Iku** (1 chapter): Rohan, a young manga artist, meets a mysterious woman who tells him about a cursed 200-year-old painting made with ink from a 1,000-year-old tree.
+   https://anilist.co/manga/49423
+
+3. **Vagabond: Saigo no Manga-ten** (2 chapters): It depicts the later life of Musashi Miyamoto through hand-drawn ink and brush drawings.
+   https://anilist.co/manga/135129
+
+If you want something longer, such as a completed series with more chapters, I can search again with a different limit.
+
+================================================================================
+
+Q: Something to watch tonight, I am in the mood for something sad. 
+
+SEARCH INPUT: {'query': 'sad emotional drama that will make you cry'}
+{
+  "id": 120697,
+  "title": "Ijiranaide, Nagatoro-san",
+  "english_title": "DON'T TOY WITH ME, MISS NAGATORO",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "chapters": null,
+  "score": 69,
+  "is_adult": false,
+  "genres": [
+    "Comedy",
+    "Romance",
+    "Slice of Life"
+  ],
+  "description": "\"A girl in a lower grade just made me cry!\" One day, Senpai visits the library after school and becomes the target of a super sadistic junior! The name of the girl who teases, torments, and tantalizes Senpai is \"Nagatoro!\" She's annoying yet adorable. It's painful, but you still want to be by her si",
+  "url": "https://anilist.co/anime/120697"
+}
+{
+  "id": 98291,
+  "title": "Tsurezure Children",
+  "english_title": "Tsuredure Children",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "TV_SHORT",
+  "status": "FINISHED",
+  "episodes": 12,
+  "chapters": null,
+  "score": 74,
+  "is_adult": false,
+  "genres": [
+    "Comedy",
+    "Drama",
+    "Romance",
+    "Slice of Life"
+  ],
+  "description": "To those of you out there who never could say \"I love you\"— This story is about ordinary highschoolers and how love makes them fired up, shaken, laugh, cry, and hurt. Whether things go well or not, this story of adolescence and romance will show you how they spend their precious youth. Every charact",
+  "url": "https://anilist.co/anime/98291"
+}
+{
+  "id": 116942,
+  "title": "Sonyeoneul Wirohaejwo",
+  "english_title": "A Shoulder to Cry On",
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "FINISHED",
+  "episodes": null,
+  "chapters": 30,
+  "score": 74,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Romance"
+  ],
+  "description": "Dayeol hears two guys fooling around in the nurse’s office and accidentally knocks over the curtain rod. When the nurse walks in on the scene, devilishly handsome Taehyun tells her that Dayeol tried to make out with him. Before Dayeol can correct the misunderstanding, the rumor spreads and his arche",
+  "url": "https://anilist.co/manga/116942"
+}
+{
+  "id": 204589,
+  "title": "Ije Ureodo Doelkkayo?",
+  "english_title": "May I Cry Now?",
+  "type": "MANGA",
+  "country": "KR",
+  "format": "MANGA",
+  "status": "RELEASING",
+  "episodes": null,
+  "chapters": null,
+  "score": 73,
+  "is_adult": false,
+  "genres": [
+    "Fantasy",
+    "Romance"
+  ],
+  "description": "Evie Alden wasn't supposed to be here. A girl from the poorhouse, she was admitted to the elite Imperial Gifted Center on a whim—hand-selected by a lonely emperor despite her humble beginnings. Now an outsider, Evie faces ruthless bullying from peers who want her gone. But she has a secret weapon...",
+  "url": "https://anilist.co/manga/204589"
+}
+{
+  "id": 2129,
+  "title": "true tears",
+  "english_title": "True Tears",
+  "type": "ANIME",
+  "country": "JP",
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 13,
+  "chapters": null,
+  "score": 68,
+  "is_adult": false,
+  "genres": [
+    "Drama",
+    "Romance"
+  ],
+  "description": "Shinichiro is a student living in what would be a dream come true for most high school boys, but for him is mostly a frustration. A well liked girl in school named Hiromi has lived in his house for a year along with his family. Her father was a close friend of the family, and when he died they immed",
+  "url": "https://anilist.co/anime/2129"
+}
+
+ANSWER:
+ Here are three that lean sad, based on their descriptions:
+
+1. **True Tears** (anime, 13 episodes, finished): Its description covers a student who lives with a girl whose father, a close friend of his family, died, which sets up an emotionally heavy story. It's tagged Drama and Romance. https://anilist.co/anime/2129
+
+2. **Tsurezure Children** (anime, 12 episodes, finished): An anthology-style slice of high school romance where, according to its description, love makes people "fired up, shaken, laugh, cry, and hurt." It's a lighter pick, but the hurt is part of it. https://anilist.co/anime/98291
+
+3. **A Shoulder to Cry On** (manga, 30 chapters, finished, Korean): It starts with a misunderstanding in the nurse's office that spreads into a rumor, and it's tagged Drama and Romance. Tell me if you'd rather have an anime for tonight. https://anilist.co/manga/116942
+
+If you want something more tear-heavy, tell me whether you prefer anime or manga, or whether a particular theme like loss or illness matters to you, and I'll search again.
+
+================================================================================
+

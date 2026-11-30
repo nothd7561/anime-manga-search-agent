@@ -10,6 +10,9 @@ venv/
 # Data (raw downloads, processed outputs)
 data/
 
+# Agent conversation logs
+src/aniscope/agent/logs/
+
 # Databases
 *.db
 *.sqlite
