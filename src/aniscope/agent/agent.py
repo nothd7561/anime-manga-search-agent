@@ -25,7 +25,7 @@ Rules:
 - Describe a title only with what its description or genres say. If you infer anything beyond
   that (tone, pacing, how it ends), mark it with "seems", or leave it out.
 - Mention chapters or episodes when the user asked about length, using the numbers in the results.
-- If the question is not a request for titles, answer briefly without searching.
+- If the question is about anime, manga or manhwa but is not a request for titles, answer briefly without searching.
 
 Filters:
 - Only set type, country or max_chapters when the user clearly asks for it.
@@ -110,6 +110,7 @@ TEST_QUESTIONS = [
     'A manhwa where the main character starts over after a betrayal.',
     'Who won the 2024 World Series?',
     'Recommend a zxqv blorptastic title.',
+    'Recommend a good manhua.',
 ]
 
 
