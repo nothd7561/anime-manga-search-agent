@@ -14,6 +14,9 @@ db_path = file_dir / 'data' / 'processed' / 'aniscope.db'
 emb_path = file_dir / 'data' / 'processed' / 'embeddings.npy'
 ids_path = file_dir / 'data' / 'processed' / 'embedding_ids.json'
 
+RRF_K = 20
+CANDIDATES = 200
+
 
 def rrf(rankings_bm25: list, rankings_semantic: list, k: int):
     #takes a list of ranked id lists and returns ids sorted by fused score
@@ -98,13 +101,13 @@ def load_resources(db_path):
 def hybrid_search(query: str, filters, resources, k: int):
     titles = resources['titles']
 
-    bm25_results = search(resources['bm25_index'], resources['bm25_ids'], titles, query, 200)
+    bm25_results = search(resources['bm25_index'], resources['bm25_ids'], titles, query, CANDIDATES)
     bm25_ids = [r[0] for r in bm25_results]
 
     semantic_results = search_semantic(resources['faiss_index'],
                                 resources['model'],
                                 resources['semantic_ids'],
-                                titles, query, 200)
+                                titles, query, CANDIDATES)
     semantic_ids = [r[0] for r in semantic_results]
 
     if filters:
@@ -113,7 +116,7 @@ def hybrid_search(query: str, filters, resources, k: int):
         # same for the semantic list
         semantic_ids = [i for i in semantic_ids if i in allowed]
 
-    fused_ids = rrf(bm25_ids, semantic_ids, 60)
+    fused_ids = rrf(bm25_ids, semantic_ids, RRF_K)
     id_list = collapse_duplicates(fused_ids, titles)
 
     results = []
@@ -143,9 +146,9 @@ if __name__ == "__main__":
 
     for query in queries:
         # Ask for 200, then collapse, then cut to 5, so duplicates can't eat slots.
-        bm25 = search(resources['bm25_index'], resources['bm25_ids'], titles, query, 200)
+        bm25 = search(resources['bm25_index'], resources['bm25_ids'], titles, query, CANDIDATES)
         semantic = search_semantic(resources['faiss_index'], resources['model'],
-                                   resources['semantic_ids'], titles, query, 200)
+                                   resources['semantic_ids'], titles, query, CANDIDATES)
         hybrid = hybrid_search(query, None, resources, 5)
 
         print(f'\n=== {query} ===')

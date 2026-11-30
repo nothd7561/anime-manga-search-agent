@@ -1,0 +1,40 @@
+query,method,recall,precision,ndcg
+Attack on Titan,bm25,0.45454545454545453,1.0,1.0
+Attack on Titan,semantic,0.45454545454545453,1.0,1.0
+Attack on Titan,hybrid,0.45454545454545453,1.0,1.0
+Death Note,bm25,1.0,1.0,1.0
+Death Note,semantic,0.8,0.8,0.8687949224876582
+Death Note,hybrid,1.0,1.0,1.0
+a genius student who manipulates others from the shadows,bm25,0.0,0.0,0.0
+a genius student who manipulates others from the shadows,semantic,0.0,0.0,0.0
+a genius student who manipulates others from the shadows,hybrid,0.5,0.2,0.3065735963827292
+an ordinary person summoned to another world as a hero,bm25,0.2857142857142857,0.8,0.830419897363192
+an ordinary person summoned to another world as a hero,semantic,0.2857142857142857,0.8,0.8539316501572937
+an ordinary person summoned to another world as a hero,hybrid,0.2857142857142857,0.8,0.830419897363192
+an overpowered main character who hides his strength,bm25,0.11764705882352941,0.4,0.36005461457723403
+an overpowered main character who hides his strength,semantic,0.29411764705882354,1.0,1.0
+an overpowered main character who hides his strength,hybrid,0.23529411764705882,0.8,0.830419897363192
+a man starts over after being betrayed by his party,bm25,0.7142857142857143,1.0,1.0
+a man starts over after being betrayed by his party,semantic,0.0,0.0,0.0
+a man starts over after being betrayed by his party,hybrid,0.2857142857142857,0.4,0.34519134224686937
+cozy slice of life about food,bm25,0.0,0.0,0.0
+cozy slice of life about food,semantic,0.3333333333333333,0.8,0.830419897363192
+cozy slice of life about food,hybrid,0.3333333333333333,0.8,0.8687949224876582
+psychological thriller with mind games,bm25,0.3333333333333333,0.8,0.830419897363192
+psychological thriller with mind games,semantic,0.16666666666666666,0.4,0.38356636737133565
+psychological thriller with mind games,hybrid,0.16666666666666666,0.4,0.5531464700081437
+bleak post-apocalyptic survival,bm25,0.2,0.6,0.639945385422766
+bleak post-apocalyptic survival,semantic,0.3333333333333333,1.0,1.0
+bleak post-apocalyptic survival,hybrid,0.3333333333333333,1.0,1.0
+enemies to lovers,bm25,0.45454545454545453,1.0,1.0
+enemies to lovers,semantic,0.2727272727272727,0.6,0.6843515475204855
+enemies to lovers,hybrid,0.36363636363636365,0.8,0.8687949224876582
+found family,bm25,0.07692307692307693,0.2,0.3391602052736161
+found family,semantic,0.15384615384615385,0.4,0.38356636737133565
+found family,hybrid,0.23076923076923078,0.6,0.6548086577531307
+revenge story,bm25,0.25,0.6,0.5147714448836774
+revenge story,semantic,0.3333333333333333,0.8,0.6608397947263839
+revenge story,hybrid,0.4166666666666667,1.0,1.0
+romance fantasy with a villainess,bm25,1.0,0.2,0.6309297535714575
+romance fantasy with a villainess,semantic,0.0,0.0,0.0
+romance fantasy with a villainess,hybrid,1.0,0.2,0.5
