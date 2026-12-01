@@ -2,6 +2,8 @@
 
 AniScope is a search system for anime, Japanese manga and Korean manhwa. It answers natural-language requests such as "an overpowered main character who hides his strength". It works over about 7,000 titles pulled from the [AniList GraphQL API](https://docs.anilist.co/): 2,000 anime, 3,000 Japanese manga and 2,000 Korean manhwa. The titles are stored in a SQLite database. AniScope searches them three ways: BM25 keyword search, semantic search with sentence embeddings, and a hybrid of the two that combines their rankings. Judged dev and held-out query sets measure how well each method performs. A Claude-based agent uses the hybrid search as a tool to answer recommendation requests, and is instructed to recommend only titles the search returned.
 
+**Held-out result (LLM-assigned labels):** NDCG@5 0.669 for hybrid vs 0.498 for BM25 (paired bootstrap 95% interval for the difference: +0.015 to +0.336) and 0.641 for semantic (not distinguishable from hybrid).
+
 **Status:** the data pipeline, retrieval, evaluation (dev and held-out) and the Claude-based agent (`src/aniscope/agent/`) are done; the agent's prompt and tools are frozen. The Streamlit app (`src/aniscope/app/`) is not yet implemented.
 
 ## Pipeline
@@ -25,7 +27,7 @@ Each title is represented as one text document. `src/aniscope/retrieval/document
 - **Semantic search** (`semantic_search.py`): encodes each document as a 384-number vector with `all-MiniLM-L6-v2` from sentence-transformers. The vectors are normalized and searched with a FAISS `IndexFlatIP` index; inner product on normalized vectors is cosine similarity. Embeddings are cached in `data/processed/embeddings.npy` and `embedding_ids.json` after the first run.
 - **Hybrid search** (`hybrid.py`):
   1. BM25 and semantic search each return their top `CANDIDATES = 200` results.
-  2. If the query has filters, a SQL query on `media` gets the IDs that match them, and both lists are narrowed to those IDs. The supported filters are `country`, `type`, `format`, `status` and `max_chapters`. `max_chapters` keeps only titles with `chapters < N` and `length_known = 1`.
+  2. If the query has filters, a SQL query on `media` gets the IDs that match them, and both lists are narrowed to those IDs. The supported filters are `country`, `type`, `format`, `status`, `is_adult` and `max_chapters`. `max_chapters` keeps only titles with `chapters < N` and `length_known = 1`. The agent always adds `is_adult = 0`, so it excludes adult titles by default (545 of 7,000: 7 anime, 118 manga, 420 manhwa). The evaluation scripts call `hybrid_search` directly, without that filter.
   3. The two lists are combined with reciprocal rank fusion, which uses each title's rank and ignores the raw scores. Each title scores `1 / (RRF_K + rank)` in each list, and the two are added together. The value used is **`RRF_K = 20`**.
   4. Results with the same title text (case-insensitive) are merged, and the top k are returned.
 
@@ -39,7 +41,7 @@ There are two query sets:
 Relevance labels come from pooled judging. The dev set is described here; the held-out set is described below. For each query, the top 10 results from BM25, semantic and hybrid search are merged with duplicates removed, which gives **280 query–title rows** to judge. The labels are in `src/aniscope/evaluation/eval_labels_full.csv` (132 relevant, 148 not relevant). The `labeled_by` column records who made each label:
 
 - **128 labels were made by hand** (`labeled_by = lucas`).
-- **152 labels were made by Claude** (`labeled_by = claude`), using title descriptions taken from the database (`take_desc.py` exports up to 400 characters of each description). Which Claude model was used: TODO: verify.
+- **152 labels were made by Claude** (`labeled_by = claude`), using title descriptions taken from the database (`take_desc.py` exports up to 400 characters of each description). These were made by a Claude model in chat sessions; the exact version was not recorded.
 
 `src/aniscope/evaluation/scoring.py` calculates three metrics at k = 5 for each query and method:
 
@@ -49,7 +51,7 @@ Relevance labels come from pooled judging. The dev set is described here; the he
 
 A query with no relevant labels can't be scored, because recall and NDCG divide by the number of relevant titles. Such a query is reported as "0 relevant, all methods scored 0 by default" and left out of the averages; it is not dropped silently.
 
-The held-out pool is built by the same code (`build_pool_heldout.py`, top 10 per method, same filters and duplicate merging) and has **227 query–title rows**, in `src/aniscope/evaluation/eval_labels_heldout.csv` (78 relevant, 149 not relevant). Rows were shuffled within each query and the sheet does not say which method found each title, so labeling was blind to method. **All 227 held-out labels were made by Claude** (`labeled_by = claude`), each with a `confidence` of high, medium or low.
+The held-out pool is built by the same code (`build_pool_heldout.py`, top 10 per method, same filters and duplicate merging) and has **227 query–title rows**, in `src/aniscope/evaluation/eval_labels_heldout.csv` (78 relevant, 149 not relevant). Rows were shuffled within each query and the sheet does not say which method found each title, so labeling was blind to method. **All 227 held-out labels were made by Claude Sonnet 5.5 in a chat session** (`labeled_by = claude`), each with a `confidence` of high, medium or low.
 
 ## Results
 
@@ -104,16 +106,46 @@ Two robustness checks, from `src/aniscope/evaluation/heldout_checks.py` (details
   | hybrid − BM25 | +0.171 | [+0.015, +0.336] |
   | hybrid − semantic | +0.028 | [−0.126, +0.191] |
 
-  The BM25 interval excludes 0, with a lower bound close to it. The semantic interval includes 0. The expected outcome was written down before the bootstrap was run.
+  The BM25 interval excludes 0, with a lower bound close to it. The semantic interval includes 0.
 - **Label sensitivity:** with the 16 low-confidence labels set aside (9 of them relevant), NDCG@5 is 0.474 for BM25, 0.583 for semantic and 0.642 for hybrid. All three drop, but their order stays the same. This check was run after the main result was seen, so it is reported next to the main result, not in place of it.
+
+## Agent
+
+`src/aniscope/agent/agent.py` runs a tool-use loop with `claude-haiku-5-5`, for up to 5 turns (`MAX_TURNS = 5`). The agent calls one tool, `search_titles` (`tools.py`): a query plus optional `type`, `country` and `max_chapters`. The tool wraps `hybrid_search`. The system prompt requires the agent to recommend only titles the search returned, and to describe them using only what each title's description or genre list says.
+
+**Filter rules in the prompt:**
+- "anime" means `type: ANIME`; "manga" means `type: MANGA`; "manhwa" means `country: KR` and `type: MANGA`.
+- Manhua is not in the database, and the agent says so instead of searching.
+- The agent only covers anime, manga and manhwa.
+
+**Grounding check** (`grounding.py`): every AniList link in an answer must appear in that conversation's search results. On the final 21-question run, 46 of 46 links were grounded. This only rules out invented links; it can't check facts stated in the text.
+
+**Manual review:** answers were read next to the raw search results.
+- **First run (8 answers read):** adult titles appeared in 6 of 8 result sets, and a medium word in the question became the right filter in 4 of 9 queries.
+- **After the changes** (an adult filter in code and an explicit medium mapping in the prompt), the same 20 questions gave the right medium filter in 9 of 9 queries and 0 adult titles in the results read.
+- **A prompt rule to mark inferences** ("be careful, mark inferences") showed no measurable effect: 3 unsupported claims before and after, on the same 4 questions.
+
+**Known limitations:**
+- **A length limit acts as a hidden manga-only filter,** because anime have no chapter count. "Something like Attack on Titan but shorter" returned only manga.
+- **Mood queries match surface words.** "Something sad" matches words like "cry" in titles.
+- **The agent doesn't always keep a length limit.** On one question with a 10-chapter limit, it kept the limit in two of three runs. In the third, it dropped the limit and said so.
+- **Each question was run once,** so single-answer differences between runs are noise.
+
+**Run it** (needs `ANTHROPIC_API_KEY` in `.env`; costs a few cents per run):
+
+```bash
+python src/aniscope/agent/agent.py
+python src/aniscope/agent/grounding.py
+```
 
 ## Limitations
 
 - The query sets are small: 13 dev and 11 scored held-out queries. The bootstrap shows the size of the uncertainty, but it can't replace more queries.
-- `RRF_K = 20` was chosen by comparing 60, 10 and 20 on the 13 dev queries, so the dev hybrid numbers are likely optimistic. The held-out set is the unbiased check: hybrid's NDCG@5 there is 0.669, versus 0.751 on dev.
+- `RRF_K = 20` was chosen by comparing 60, 10 and 20 on the 13 dev queries, so the dev hybrid numbers are likely optimistic. The held-out set is the cleaner check: hybrid's NDCG@5 there is 0.669, versus 0.751 on dev.
 - All held-out labels and more than half of the dev labels were made by an LLM (Claude), not a person.
+- Labelers judged from a truncated description: up to 400 characters for the dev set and 300 for the held-out set.
 - The judging pool only contains titles that at least one method returned in its top 10. Relevant titles that no method found are never labeled, so recall is measured against the pool, not the full catalog.
-- Two queries have only 1 or 2 relevant titles: "romance fantasy with a villainess" (1) and "a genius student who manipulates others from the shadows" (2). Their scores move in large steps and can swing the averages.
+- Three queries have only 1 or 2 relevant titles: "romance fantasy with a villainess" (1) and "a genius student who manipulates others from the shadows" (2) in the dev set, and "space opera with political intrigue" (2) in the held-out set. Their scores move in large steps and can swing the averages.
 - Filters are applied to each method's top 200 candidates, not to the whole database. A restrictive filter can leave fewer than k results.
 
 ## Setup and usage
@@ -176,4 +208,4 @@ The pipeline, retrieval and evaluation scripts don't need an API key. The agent 
 
 ## Data attribution
 
-All titles, descriptions, genres, tags and other metadata come from the [AniList](https://anilist.co/) GraphQL API. The raw JSON pages, the SQLite database and the embedding files are not included in this repository (`data/`, `*.db` and `*.npy` are in `.gitignore`). Run the pipeline above to recreate them. Use of AniList data is subject to AniList's API terms of use: TODO: verify the current terms before redistributing any data.
+All titles, descriptions, genres, tags and other metadata come from the [AniList](https://anilist.co/) GraphQL API. The raw JSON pages, the SQLite database and the embedding files are not included in this repository (`data/`, `*.db` and `*.npy` are in `.gitignore`). Run the pipeline above to recreate them. AniScope is an unofficial, non-commercial educational project and is not affiliated with or endorsed by AniList. The only AniList data in the current version of this repository is titles and AniList IDs in the label files. See [AniList's terms of use](https://anilist.gitbook.io/anilist-apiv2-docs/docs/guide/terms-of-use).
