@@ -123,13 +123,13 @@ Two robustness checks, from `src/aniscope/evaluation/heldout_checks.py` (details
 **Manual review:** answers were read next to the raw search results.
 - **First run (8 answers read):** adult titles appeared in 6 of 8 result sets, and a medium word in the question became the right filter in 4 of 9 queries.
 - **After the changes** (an adult filter in code and an explicit medium mapping in the prompt), the same 20 questions gave the right medium filter in 9 of 9 queries and 0 adult titles in the results read.
-- **A prompt rule to mark inferences** ("be careful, mark inferences") showed no measurable effect: 3 unsupported claims before and after, on the same 4 questions.
+- **A prompt rule to mark inferences** ("be careful, mark inferences") showed no measurable effect: 3 embellishments before and after, on the same 4 questions.
 
 **Known limitations:**
 - **A length limit acts as a hidden manga-only filter,** because anime have no chapter count. "Something like Attack on Titan but shorter" returned only manga.
 - **Mood queries match surface words.** "Something sad" matches words like "cry" in titles.
 - **The agent doesn't always keep a length limit.** On one question with a 10-chapter limit, it kept the limit in two of three runs. In the third, it dropped the limit and said so.
-- **Each question was run once,** so single-answer differences between runs are noise.
+- **Most questions were run once,** so single-answer differences between runs are noise.
 
 **Run it** (needs `ANTHROPIC_API_KEY` in `.env`; costs a few cents per run):
 
