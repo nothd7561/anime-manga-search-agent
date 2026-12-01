@@ -171,7 +171,6 @@ The pipeline, retrieval and evaluation scripts don't need an API key. The agent 
 │   ├── evaluation/            # build_pool, scoring, check_ranks, take_desc, labels and results CSVs
 │   ├── agent/                 # Claude agent: search tool, agent loop, grounding check, record viewer
 │   └── app/                   # planned (empty)
-├── notebooks/                 # small exploration scripts
 └── tests/                     # environment smoke test
 ```
 

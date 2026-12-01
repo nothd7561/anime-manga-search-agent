@@ -13,6 +13,9 @@ data/
 # Agent conversation logs
 src/aniscope/agent/logs/
 
+# Agent review dumps (contain AniList description text)
+review.txt
+
 # Databases
 *.db
 *.sqlite
