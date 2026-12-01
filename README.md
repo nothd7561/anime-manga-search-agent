@@ -6,6 +6,47 @@ AniScope is a search system for anime, Japanese manga and Korean manhwa. It answ
 
 **Status:** the data pipeline, retrieval, evaluation (dev and held-out) and the Claude-based agent (`src/aniscope/agent/`) are done; the agent's prompt and tools are frozen. The Streamlit app (`src/aniscope/app/`) is not yet implemented.
 
+## Contents
+
+- [In plain English](#in-plain-english)
+- [Pipeline](#pipeline)
+- [Retrieval](#retrieval)
+- [Evaluation](#evaluation)
+- [Results](#results)
+  - [Dev set](#dev-set)
+  - [Held-out set](#held-out-set)
+- [Agent](#agent)
+- [Limitations](#limitations)
+- [Setup and usage](#setup-and-usage)
+- [Project structure](#project-structure)
+- [Data attribution](#data-attribution)
+
+## In plain English
+
+You describe the kind of anime, manga or Korean manhwa you want in everyday words, such as "an overpowered main character who hides his strength", and AniScope finds matching titles from about 7,000 in a database. It searches three ways:
+
+- **Keyword matching** looks for the same words you used.
+- **Meaning-based matching** looks for similar ideas, even when the words are different.
+- **The hybrid** combines the rankings from both.
+
+To test it, I wrote search requests, had the top results for each judged relevant or not, and scored how many good titles each method put in its top 5. The hybrid scored highest on average on both the development and held-out query sets. On the held-out set it beat keyword search, but with only 11 scored queries the size of the margin is uncertain, and it was about the same as meaning-based search. The held-out judgments were all made by an AI, and so were more than half of the development judgments.
+
+On top of the search, an AI assistant answers recommendation questions using only titles the search returned. In a 21-question test, all 46 links it gave came from the search results. That check cannot catch wrong statements in the written text, only invented links.
+
+<details><summary>Terms in plain language</summary>
+
+- **BM25:** keyword search that ranks titles by how well the words in your request match the words in each title's text.
+- **Semantic search:** search that turns each title's text and your request into lists of numbers that capture meaning, then ranks titles by how close those lists are.
+- **Hybrid / reciprocal rank fusion:** a way to combine the two rankings, where a title earns points for being near the top of each list and the points are added together.
+- **NDCG@5:** a score for the top 5 results that counts each relevant title, gives more credit the higher it appears, and compares the result with the best possible order.
+- **Held-out set:** test requests set aside at the start and not used to tune anything, so they give a cleaner check than the requests used for tuning.
+- **Paired bootstrap:** re-scoring the comparison 10,000 times on random re-draws of the same test requests, to see how much the result depends on which requests happened to be chosen.
+- **Grounding check:** a test that every AniList link in the assistant's answer came from that conversation's search results.
+
+</details>
+
+[Back to contents](#contents)
+
 ## Pipeline
 
 | Step | Script | What it does |
@@ -19,6 +60,8 @@ The loaded database contains **7,000 titles, 22,508 genre rows and 98,336 tag ro
 
 `src/aniscope/ingest/inspect_raw.py` is an optional, read-only data-quality report on the raw JSON. It reports null rates, duplicate IDs, IDs shared across sources, format counts, and how many missing lengths are explained by `status`.
 
+[Back to contents](#contents)
+
 ## Retrieval
 
 Each title is represented as one text document. `src/aniscope/retrieval/documents.py` builds it from the romaji title, the English title, the genres, the 15 highest-ranked tags and the cleaned description.
@@ -30,6 +73,8 @@ Each title is represented as one text document. `src/aniscope/retrieval/document
   2. If the query has filters, a SQL query on `media` gets the IDs that match them, and both lists are narrowed to those IDs. The supported filters are `country`, `type`, `format`, `status`, `is_adult` and `max_chapters`. `max_chapters` keeps only titles with `chapters < N` and `length_known = 1`. The agent always adds `is_adult = 0`, so it excludes adult titles by default (545 of 7,000: 7 anime, 118 manga, 420 manhwa). The evaluation scripts call `hybrid_search` directly, without that filter.
   3. The two lists are combined with reciprocal rank fusion, which uses each title's rank and ignores the raw scores. Each title scores `1 / (RRF_K + rank)` in each list, and the two are added together. The value used is **`RRF_K = 20`**.
   4. Results with the same title text (case-insensitive) are merged, and the top k are returned.
+
+[Back to contents](#contents)
 
 ## Evaluation
 
@@ -52,6 +97,8 @@ Relevance labels come from pooled judging. The dev set is described here; the he
 A query with no relevant labels can't be scored, because recall and NDCG divide by the number of relevant titles. Such a query is reported as "0 relevant, all methods scored 0 by default" and left out of the averages; it is not dropped silently.
 
 The held-out pool is built by the same code (`build_pool_heldout.py`, top 10 per method, same filters and duplicate merging) and has **227 query–title rows**, in `src/aniscope/evaluation/eval_labels_heldout.csv` (78 relevant, 149 not relevant). Rows were shuffled within each query and the sheet does not say which method found each title, so labeling was blind to method. **All 227 held-out labels were made by Claude Sonnet 5.5 in a chat session** (`labeled_by = claude`), each with a `confidence` of high, medium or low.
+
+[Back to contents](#contents)
 
 ## Results
 
@@ -97,7 +144,7 @@ On 11 held-out queries (labeled by an LLM), hybrid retrieval scored NDCG@5 0.669
 - **Per query:** hybrid beats BM25 on NDCG@5 for 7 of the 11 queries, loses on 3 and ties on 1.
 - **Thin query:** "space opera with political intrigue" has only 2 relevant titles. Without it (10 queries), NDCG@5 is 0.486 for BM25, 0.617 for semantic and 0.648 for hybrid. The comparison with dev is in `results_heldout.md`.
 
-Two robustness checks, from `src/aniscope/evaluation/heldout_checks.py` (details in `results_heldout_checks.md`):
+Two further checks, from `src/aniscope/evaluation/heldout_checks.py` (details in `results_heldout_checks.md`):
 
 - **Paired bootstrap:** the 11 held-out queries were resampled 10,000 times (seed 42) to get a 95% interval for the difference in NDCG@5:
 
@@ -108,6 +155,8 @@ Two robustness checks, from `src/aniscope/evaluation/heldout_checks.py` (details
 
   The BM25 interval excludes 0, with a lower bound close to it. The semantic interval includes 0.
 - **Label sensitivity:** with the 16 low-confidence labels set aside (9 of them relevant), NDCG@5 is 0.474 for BM25, 0.583 for semantic and 0.642 for hybrid. All three drop, but their order stays the same. This check was run after the main result was seen, so it is reported next to the main result, not in place of it.
+
+[Back to contents](#contents)
 
 ## Agent
 
@@ -138,6 +187,8 @@ python src/aniscope/agent/agent.py
 python src/aniscope/agent/grounding.py
 ```
 
+[Back to contents](#contents)
+
 ## Limitations
 
 - The query sets are small: 13 dev and 11 scored held-out queries. The bootstrap shows the size of the uncertainty, but it can't replace more queries.
@@ -147,6 +198,8 @@ python src/aniscope/agent/grounding.py
 - The judging pool only contains titles that at least one method returned in its top 10. Relevant titles that no method found are never labeled, so recall is measured against the pool, not the full catalog.
 - Three queries have only 1 or 2 relevant titles: "romance fantasy with a villainess" (1) and "a genius student who manipulates others from the shadows" (2) in the dev set, and "space opera with political intrigue" (2) in the held-out set. Their scores move in large steps and can swing the averages.
 - Filters are applied to each method's top 200 candidates, not to the whole database. A restrictive filter can leave fewer than k results.
+
+[Back to contents](#contents)
 
 ## Setup and usage
 
@@ -187,6 +240,8 @@ Optional scripts:
 
 The pipeline, retrieval and evaluation scripts don't need an API key. The agent (`src/aniscope/agent/agent.py`) calls the Anthropic API and needs `ANTHROPIC_API_KEY`: copy `.env.example` to `.env` and fill in your own key; `.env` is ignored by git.
 
+[Back to contents](#contents)
+
 ## Project structure
 
 ```
@@ -206,6 +261,10 @@ The pipeline, retrieval and evaluation scripts don't need an API key. The agent 
 └── tests/                     # environment smoke test
 ```
 
+[Back to contents](#contents)
+
 ## Data attribution
 
 All titles, descriptions, genres, tags and other metadata come from the [AniList](https://anilist.co/) GraphQL API. The raw JSON pages, the SQLite database and the embedding files are not included in this repository (`data/`, `*.db` and `*.npy` are in `.gitignore`). Run the pipeline above to recreate them. AniScope is an unofficial, non-commercial educational project and is not affiliated with or endorsed by AniList. The only AniList data in the current version of this repository is titles and AniList IDs in the label files. See [AniList's terms of use](https://anilist.gitbook.io/anilist-apiv2-docs/docs/guide/terms-of-use).
+
+[Back to contents](#contents)
