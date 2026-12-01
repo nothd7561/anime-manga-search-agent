@@ -8,5 +8,8 @@ version = "0.1.0"
 description = "An AI research agent that recommends anime and manhwa from natural-language requests."
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+app = ["streamlit"]
+
 [tool.setuptools.packages.find]
 where = ["src"]

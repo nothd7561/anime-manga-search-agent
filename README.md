@@ -4,7 +4,7 @@ AniScope is a search system for anime, Japanese manga and Korean manhwa. It answ
 
 **Held-out result (LLM-assigned labels):** NDCG@5 0.669 for hybrid vs 0.498 for BM25 (paired bootstrap 95% interval for the difference: +0.015 to +0.336) and 0.641 for semantic (not distinguishable from hybrid).
 
-**Status:** the data pipeline, retrieval, evaluation (dev and held-out) and the Claude-based agent (`src/aniscope/agent/`) are done; the agent's prompt and tools are frozen. The Streamlit app (`src/aniscope/app/`) is not yet implemented.
+**Status:** the data pipeline, retrieval, evaluation (dev and held-out) and the Claude-based agent (`src/aniscope/agent/`) are done; the agent's prompt and tools are frozen. A Streamlit app (`src/aniscope/app/`) runs locally; it is not hosted.
 
 ## Contents
 
@@ -18,6 +18,7 @@ AniScope is a search system for anime, Japanese manga and Korean manhwa. It answ
 - [Agent](#agent)
 - [Limitations](#limitations)
 - [Setup and usage](#setup-and-usage)
+- [Run the app](#run-the-app)
 - [Project structure](#project-structure)
 - [Data attribution](#data-attribution)
 
@@ -242,6 +243,19 @@ The pipeline, retrieval and evaluation scripts don't need an API key. The agent 
 
 [Back to contents](#contents)
 
+## Run the app
+
+The app runs locally only. It needs the database and embedding cache from the pipeline above.
+
+```bash
+pip install -e .[app]
+streamlit run src/aniscope/app/app.py
+```
+
+The Search tab shows BM25, semantic and hybrid top 5 side by side for a query, with optional type, country and max-chapter filters. Adult titles are always excluded. If `ANTHROPIC_API_KEY` is set, an Agent tab also appears. It runs the agent unchanged and shows its answer, the searches it ran and the grounding check, with at most 5 agent calls per browser session.
+
+[Back to contents](#contents)
+
 ## Project structure
 
 ```
@@ -257,7 +271,7 @@ The pipeline, retrieval and evaluation scripts don't need an API key. The agent 
 │   ├── retrieval/             # pull_anilist, documents, keyword_search, semantic_search, hybrid
 │   ├── evaluation/            # build_pool, scoring, check_ranks, take_desc, labels and results CSVs
 │   ├── agent/                 # Claude agent: search tool, agent loop, grounding check, record viewer
-│   └── app/                   # planned (empty)
+│   └── app/                   # local Streamlit app: method comparison and agent tab
 └── tests/                     # environment smoke test
 ```
 
